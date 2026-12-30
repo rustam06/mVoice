@@ -59,7 +59,7 @@ DMG (41,4 МБ) и ZIP (38,8 МБ) содержат одно и то же при
 
 <p align="center">
   <a href="https://github.com/rustam06/mVoice/releases/download/v0.4.2/mVoice-0.4.2-macOS-universal.dmg"><img src="docs/assets/download.svg" width="218" alt="Скачать mVoice для Mac в формате DMG"></a><br>
-  <strong>mVoice 0.4.2</strong> · Предварительная версия · DMG, 41,4 МБ<br>
+  <strong>mVoice 0.4.2</strong> · DMG, 41,4 МБ<br>
   macOS 13 и новее · Apple Silicon и Intel<br>
   <a href="https://github.com/rustam06/mVoice/releases/download/v0.4.2/mVoice-0.4.2-macOS-universal.zip">Скачать ZIP, 38,8 МБ</a>
 </p>
