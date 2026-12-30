@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="96" viewBox="0 0 408 96">
+  <defs>
+    <linearGradient id="icon" x1="25%" x2="75%" y1="0%" y2="100%">
+      <stop stop-color="#2eccbd"/>
+      <stop offset="1" stop-color="#044275"/>
+    </linearGradient>
+    <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="0" x2="146" y1="0" y2="0">
+      <stop stop-color="#26b7ac" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#189f9f"/>
+    </linearGradient>
+    <path id="signal" stroke="url(#wave)" stroke-width="4" stroke-linecap="round"
+      d="M4 47v2 M12 46v4 M20 47v2 M28 44v8 M36 40v16 M44 45v6 M52 46v4 M60 43v10
+         M68 36v24 M76 29v38 M84 39v18 M92 43v10 M100 33v30 M108 24v48 M116 35v26
+         M124 42v12 M132 45v6 M140 43v10 M148 47v2"/>
+  </defs>
+  <use href="#signal"/>
+  <use href="#signal" transform="translate(408 0) scale(-1 1)"/>
+  <rect x="164" y="10" width="80" height="80" rx="18" fill="#043555" opacity=".14"/>
+  <rect x="164" y="8" width="80" height="80" rx="18" fill="url(#icon)" stroke="#fff" stroke-opacity=".22"/>
+  <path stroke="white" stroke-width="6.8" stroke-linecap="round"
+    d="M180 44.5v7 M189.6 35.5v25 M199.2 27v42 M208.8 39v18 M218.4 32.5v31 M228 43.5v9"/>
+</svg>
