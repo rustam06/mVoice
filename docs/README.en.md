@@ -64,7 +64,7 @@ The DMG (41.4 MB) and ZIP (38.8 MB) contain the same app for Apple Silicon and I
   <a href="https://github.com/rustam06/mVoice/releases/download/v0.4.2/mVoice-0.4.2-macOS-universal.zip">Download ZIP, 38.8 MB</a>
 </p>
 
-**Already using mVoice or maximejoVoice?** Versions before 0.4.2 may be unable to check for updates. Download 0.4.2 above once, choose **Выйти** (Quit) in the old app and install the new one. Your dictionary and recording mode will carry over.
+**Upgrading from 0.4.1 or earlier?** The update feed has moved. Choose **Выйти** (Quit) in the old app and install 0.4.2 manually once. Your dictionary and recording mode will carry over. For future updates, choose **Проверить обновления…** (Check for updates).
 
 1. **Click Download for Mac** and open the DMG. Drag mVoice onto the Applications folder in the same window.
 2. **Open mVoice** from Applications. Look for the microphone in the menu bar near the clock. You can now eject the disk image.
@@ -188,6 +188,8 @@ If an editor can’t confirm insertion, check the field before trying again. mVo
 
 <details>
 <summary><strong>Technical details</strong></summary>
+
+On the [releases page](https://github.com/rustam06/mVoice/releases), choose the **DMG** or **ZIP** named after the app. GitHub’s **Source code** archives contain only documentation, images and licenses. The mVoice source lives in a separate private repository.
 
 mVoice is an independent Swift and AppKit project. It uses a Zipformer model with 4-bit weights (INT4), the [TinyASR engine](https://github.com/dkaraush/tinyasr), and Silero VAD for voice activity detection.
 
