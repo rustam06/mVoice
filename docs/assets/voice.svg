@@ -1,22 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="408" height="96" viewBox="0 0 408 96">
+  <title>mVoice</title>
   <defs>
-    <linearGradient id="icon" x1="25%" x2="75%" y1="0%" y2="100%">
-      <stop stop-color="#2eccbd"/>
-      <stop offset="1" stop-color="#044275"/>
+    <filter id="shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feDropShadow dx="0" dy="18" stdDeviation="23" flood-color="#000" flood-opacity=".12"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity=".06"/>
+    </filter>
+    <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="0" x2="148" y1="0" y2="0">
+      <stop stop-color="#000" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".84"/>
     </linearGradient>
-    <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="0" x2="146" y1="0" y2="0">
-      <stop stop-color="#26b7ac" stop-opacity=".08"/>
-      <stop offset="1" stop-color="#189f9f"/>
-    </linearGradient>
-    <path id="signal" stroke="url(#wave)" stroke-width="4" stroke-linecap="round"
+    <path id="signal" stroke="url(#wave)" stroke-width="3.25" stroke-linecap="round"
       d="M4 47v2 M12 46v4 M20 47v2 M28 44v8 M36 40v16 M44 45v6 M52 46v4 M60 43v10
          M68 36v24 M76 29v38 M84 39v18 M92 43v10 M100 33v30 M108 24v48 M116 35v26
          M124 42v12 M132 45v6 M140 43v10 M148 47v2"/>
   </defs>
   <use href="#signal"/>
   <use href="#signal" transform="translate(408 0) scale(-1 1)"/>
-  <rect x="164" y="10" width="80" height="80" rx="18" fill="#043555" opacity=".14"/>
-  <rect x="164" y="8" width="80" height="80" rx="18" fill="url(#icon)" stroke="#fff" stroke-opacity=".22"/>
-  <path stroke="white" stroke-width="6.8" stroke-linecap="round"
-    d="M180 44.5v7 M189.6 35.5v25 M199.2 27v42 M208.8 39v18 M218.4 32.5v31 M228 43.5v9"/>
+  <svg x="156" y="0" width="96" height="96" viewBox="0 0 1024 1024">
+    <path d="M384 96H640C724 96 766 96 811 111C859 129 895 165 913 213C928 258 928 300 928 384V640C928 724 928 766 913 811C895 859 859 895 811 913C766 928 724 928 640 928H384C300 928 258 928 213 913C165 895 129 859 111 811C96 766 96 724 96 640V384C96 300 96 258 111 213C129 165 165 129 213 111C258 96 300 96 384 96Z" fill="#fff" stroke="#000" stroke-opacity=".09" stroke-width="3" filter="url(#shadow)"/>
+    <g fill="#000">
+      <rect x="219" y="440" width="56" height="144" rx="28"/>
+      <rect x="325" y="346" width="56" height="332" rx="28"/>
+      <rect x="431" y="258" width="56" height="508" rx="28"/>
+      <rect x="537" y="383" width="56" height="258" rx="28"/>
+      <rect x="643" y="316" width="56" height="392" rx="28"/>
+      <rect x="749" y="429" width="56" height="166" rx="28"/>
+    </g>
+  </svg>
 </svg>

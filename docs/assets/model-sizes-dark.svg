@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="241" viewBox="0 0 680 241" role="img" aria-labelledby="title desc">
+  <title id="title">TinyASR · GigaAM · Whisper</title>
+  <desc id="desc">TinyASR — 38.3 MB, Whisper Small — 488 MB, GigaAM Multi v2 — 1.57 GB, Whisper Large v3 Turbo — 1.62 GB, Whisper Large v3 — 3.10 GB.</desc>
+  <rect x="1" y="1" width="678" height="239" rx="20" fill="#171717" stroke="#fff" stroke-opacity=".16"/>
+  <rect x="13" y="13" width="654" height="43" rx="11" fill="#fff" opacity=".1"/>
+  <g fill="#f5f5f5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">
+    <g transform="translate(27 0)">
+      <text y="41" fill="#fff" font-weight="700">TinyASR</text>
+      <text y="84">Whisper Small</text>
+      <text y="127">GigaAM Multi v2</text>
+      <text y="170">Whisper Large v3 Turbo</text>
+      <text y="213">Whisper Large v3</text>
+    </g>
+    <g transform="translate(650 0)" text-anchor="end" font-weight="600">
+      <text y="41" fill="#fff">38.3 MB</text>
+      <text y="84">488 MB</text>
+      <text y="127">1.57 GB</text>
+      <text y="170">1.62 GB</text>
+      <text y="213">3.10 GB</text>
+    </g>
+  </g>
+  <g transform="translate(250 0)">
+    <g fill="#fff" fill-opacity=".09">
+      <rect y="29" width="288" height="11" rx="5.5"/>
+      <rect y="72" width="288" height="11" rx="5.5"/>
+      <rect y="115" width="288" height="11" rx="5.5"/>
+      <rect y="158" width="288" height="11" rx="5.5"/>
+      <rect y="201" width="288" height="11" rx="5.5"/>
+    </g>
+    <g fill="#999">
+      <rect y="28" width="3.56" height="13" rx="1.78" fill="#fff"/>
+      <rect y="72" width="45.34" height="11" rx="5.5"/>
+      <rect y="115" width="145.86" height="11" rx="5.5"/>
+      <rect y="158" width="150.50" height="11" rx="5.5"/>
+      <rect y="201" width="288" height="11" rx="5.5"/>
+    </g>
+  </g>
+</svg>
