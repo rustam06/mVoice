@@ -24,11 +24,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rustam06/mVoice/releases/download/v0.6.1/mVoice-0.6.1-macOS-universal.dmg"><picture>
+  <a href="https://github.com/rustam06/mVoice/releases/download/v0.6.2/mVoice-0.6.2-macOS-universal.dmg"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/download-en-dark.svg">
     <img src="assets/download-en.svg" width="218" alt="Download mVoice for Mac as a DMG">
   </picture></a><br>
-  <a href="https://github.com/rustam06/mVoice/releases/tag/v0.6.1">Version 0.6.1</a> · 45.0 MB DMG<br>
+  <a href="https://github.com/rustam06/mVoice/releases/tag/v0.6.2">Version 0.6.2</a> · 45.0 MB DMG<br>
   macOS 13 or later · Apple Silicon and Intel
 </p>
 
@@ -152,11 +152,11 @@ In the [authors’ Mac M5 Pro test](https://dkaraush.github.io/tinyasr/benchmark
 
 ## Installation
 
-1. [Download the DMG](https://github.com/rustam06/mVoice/releases/download/v0.6.1/mVoice-0.6.1-macOS-universal.dmg), open it and drag mVoice onto the Applications folder.
+1. [Download the DMG](https://github.com/rustam06/mVoice/releases/download/v0.6.2/mVoice-0.6.2-macOS-universal.dmg), open it and drag mVoice onto the Applications folder.
 2. Open mVoice from Applications. Look for the six vertical bars near the clock in your menu bar. You can now eject the disk image.
 3. Allow microphone access and text entry. If macOS asks you to choose apps, select the editors you use. If no prompt appears, click the mVoice icon for guidance.
 
-[ZIP, 43.1 MB](https://github.com/rustam06/mVoice/releases/download/v0.6.1/mVoice-0.6.1-macOS-universal.zip) · [SHA-256 checksums](https://github.com/rustam06/mVoice/releases/download/v0.6.1/SHA256SUMS)
+[ZIP, 43.2 MB](https://github.com/rustam06/mVoice/releases/download/v0.6.2/mVoice-0.6.2-macOS-universal.zip) · [SHA-256 checksums](https://github.com/rustam06/mVoice/releases/download/v0.6.2/SHA256SUMS)
 
 > [!IMPORTANT]
 > **If macOS can’t verify the developer.** This build has an ad hoc signature and hasn’t been notarized by Apple. If you trust the source and are sure the file is genuine, try opening it once, then go to **System Settings → Privacy & Security**. Find mVoice and click **Open Anyway**. This exception applies only to mVoice. [Apple’s instructions](https://support.apple.com/en-us/102445)
@@ -322,6 +322,8 @@ Click the mVoice icon in the menu bar. The message at the top can help explain w
 - Some editors can’t reliably report the cursor position.
 - In **Obsidian**, switch from Reading view to Live Preview or Source mode and click inside the note.
 
+Sometimes the cursor is already blinking before macOS reports which field has focus. In 0.6.2, mVoice briefly checks again while the microphone starts. If mVoice still can’t find the cursor, click the field and start dictating again.
+
 If the editor didn’t confirm insertion, check the text first. To avoid duplicates, mVoice doesn’t automatically try again.
 
 </details>
@@ -357,7 +359,7 @@ Earlier macOS versions may list this under **Accessibility**. See Apple’s guid
 - It uses a Zipformer model with 4-bit weights (INT4), the [TinyASR engine](https://github.com/dkaraush/tinyasr) and Silero VAD for voice activity detection.
 - The DMG and ZIP contain the same app for Apple Silicon and Intel, including the base model, voice detector, TinyLID for file language detection and TinyPAR for paragraph breaks.
 - The app has an ad hoc signature without a Developer ID.
-- We tested microphone dictation on an Apple M4 running macOS 27.3.1 with version 0.6.0 and the same memory setting. We used synthesized speech for build 10 and ran Intel tests through Rosetta. We haven’t tested this build on a physical Intel Mac or older versions of macOS.
+- We tested microphone dictation on an Apple M4 running macOS 27.3.1 with a test build that included the same fix. In build 11 we tested recognition with synthesized speech and insertion in a dedicated test window. Intel tests ran through Rosetta. We haven’t tested this build on a physical Intel Mac or older versions of macOS.
 - Windows and Linux builds are not available yet.
 
 On the [releases page](https://github.com/rustam06/mVoice/releases), choose the **DMG** or **ZIP** named after the app. GitHub’s **Source code** archives contain only documentation, images and licenses. The source lives in a separate private repository.
