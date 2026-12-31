@@ -24,11 +24,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rustam06/mVoice/releases/download/v0.6.0/mVoice-0.6.0-macOS-universal.dmg"><picture>
+  <a href="https://github.com/rustam06/mVoice/releases/download/v0.6.1/mVoice-0.6.1-macOS-universal.dmg"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/download-en-dark.svg">
     <img src="assets/download-en.svg" width="218" alt="Download mVoice for Mac as a DMG">
   </picture></a><br>
-  <a href="https://github.com/rustam06/mVoice/releases/tag/v0.6.0">Version 0.6.0</a> · 45.0 MB DMG<br>
+  <a href="https://github.com/rustam06/mVoice/releases/tag/v0.6.1">Version 0.6.1</a> · 45.0 MB DMG<br>
   macOS 13 or later · Apple Silicon and Intel
 </p>
 
@@ -142,6 +142,8 @@ In the [authors’ Mac M5 Pro test](https://dkaraush.github.io/tinyasr/benchmark
 
 **Size sources.** We used the 4-bit [en-ru-uk.tzf](https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models) file bundled with mVoice, model.safetensors for GigaAM and the [ggml files from whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp/tree/main) for Whisper. Compression and format affect size. The benchmark may use different formats of the same models.
 
+**mVoice memory use.** In [a test on an Apple M4](MEASUREMENTS.md) with the setting used in 0.6.1, peak memory during transcription of a ten-minute recording fell from 314 to 142 MiB. Ten seconds after closing the window, the app used 82 MiB, down from 225 MiB. Results may vary on other Macs.
+
 **RAM usage.** The [whisper.cpp authors](https://github.com/ggml-org/whisper.cpp#memory-usage) estimate about 273 MB for Tiny, 388 MB for Base, 852 MB for Small and 3.9 GB for the Large family. These figures apply to that runtime. A direct comparison with TinyASR and GigaAM would require measuring peak memory on the same Mac with the same recordings.
 
 [Telegram model card data](tinyasr-card.csv) · [Full results and methodology](BENCHMARKS.md) · [Word errors](tinyasr-wer.csv) · [Character errors](tinyasr-cer.csv)
@@ -150,11 +152,11 @@ In the [authors’ Mac M5 Pro test](https://dkaraush.github.io/tinyasr/benchmark
 
 ## Installation
 
-1. [Download the DMG](https://github.com/rustam06/mVoice/releases/download/v0.6.0/mVoice-0.6.0-macOS-universal.dmg), open it and drag mVoice onto the Applications folder.
+1. [Download the DMG](https://github.com/rustam06/mVoice/releases/download/v0.6.1/mVoice-0.6.1-macOS-universal.dmg), open it and drag mVoice onto the Applications folder.
 2. Open mVoice from Applications. Look for the six vertical bars near the clock in your menu bar. You can now eject the disk image.
 3. Allow microphone access and text entry. If macOS asks you to choose apps, select the editors you use. If no prompt appears, click the mVoice icon for guidance.
 
-[ZIP, 43.1 MB](https://github.com/rustam06/mVoice/releases/download/v0.6.0/mVoice-0.6.0-macOS-universal.zip) · [SHA-256 checksums](https://github.com/rustam06/mVoice/releases/download/v0.6.0/SHA256SUMS)
+[ZIP, 43.1 MB](https://github.com/rustam06/mVoice/releases/download/v0.6.1/mVoice-0.6.1-macOS-universal.zip) · [SHA-256 checksums](https://github.com/rustam06/mVoice/releases/download/v0.6.1/SHA256SUMS)
 
 > [!IMPORTANT]
 > **If macOS can’t verify the developer.** This build has an ad hoc signature and hasn’t been notarized by Apple. If you trust the source and are sure the file is genuine, try opening it once, then go to **System Settings → Privacy & Security**. Find mVoice and click **Open Anyway**. This exception applies only to mVoice. [Apple’s instructions](https://support.apple.com/en-us/102445)
@@ -355,7 +357,7 @@ Earlier macOS versions may list this under **Accessibility**. See Apple’s guid
 - It uses a Zipformer model with 4-bit weights (INT4), the [TinyASR engine](https://github.com/dkaraush/tinyasr) and Silero VAD for voice activity detection.
 - The DMG and ZIP contain the same app for Apple Silicon and Intel, including the base model, voice detector, TinyLID for file language detection and TinyPAR for paragraph breaks.
 - The app has an ad hoc signature without a Developer ID.
-- We tested microphone dictation on an Apple M4 running macOS 27.3.1 during development of 0.6.0. We tested recognition in build 9 with synthesized speech. Intel tests ran through Rosetta. We haven’t tested this build on a physical Intel Mac or older versions of macOS.
+- We tested microphone dictation on an Apple M4 running macOS 27.3.1 with version 0.6.0 and the same memory setting. We used synthesized speech for build 10 and ran Intel tests through Rosetta. We haven’t tested this build on a physical Intel Mac or older versions of macOS.
 - Windows and Linux builds are not available yet.
 
 On the [releases page](https://github.com/rustam06/mVoice/releases), choose the **DMG** or **ZIP** named after the app. GitHub’s **Source code** archives contain only documentation, images and licenses. The source lives in a separate private repository.
