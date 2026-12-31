@@ -1,0 +1,162 @@
+Language,Dataset,System,Scored,Clips,Transliteration
+ru,Common Voice 17,Apple (Dictation),399,400,
+zh,FLEURS,Whisper Large v3,399,400,
+zh,FLEURS,Whisper Large v3 Turbo,399,400,
+hi,FLEURS,Apple (Speech),400,400,uroman
+hi,FLEURS,Whisper Tiny,400,400,uroman
+hi,FLEURS,Whisper Base,400,400,uroman
+hi,Common Voice 17,Apple (Speech),400,400,uroman
+hi,Common Voice 17,Whisper Tiny,400,400,uroman
+hi,GramVaani,Apple (Speech),400,400,uroman
+hi,GramVaani,Whisper Tiny,400,400,uroman
+hi,Kathbath,Apple (Speech),400,400,uroman
+hi,Kathbath,Whisper Tiny,400,400,uroman
+ur,FLEURS,Apple (Speech),299,299,uroman
+ur,Common Voice 17,Apple (Speech),400,400,uroman
+mr,FLEURS,Apple (Speech),400,400,uroman
+mr,FLEURS,Whisper Tiny,400,400,uroman
+mr,FLEURS,Whisper Base,400,400,uroman
+mr,FLEURS,Whisper Large v3,398,400,
+mr,FLEURS,omniASR-LLM-7B,399,400,
+mr,FLEURS,omniASR-CTC-300M,399,400,
+mr,Common Voice 17,Apple (Speech),400,400,uroman
+mr,Common Voice 17,Whisper Tiny,400,400,uroman
+mr,Common Voice 17,Whisper Base,400,400,uroman
+pt,FLEURS,Whisper Base,399,400,
+pt,FLEURS,Whisper Large v3,399,400,
+pt,FLEURS,Whisper Large v3 Turbo,399,400,
+pt,FLEURS,GigaAM Multi v2,399,400,
+pt,MLS,Apple (Dictation),399,400,
+it,FLEURS,Whisper Base,398,399,
+it,FLEURS,Whisper Large v3,398,399,
+it,FLEURS,Whisper Large v3 Turbo,398,399,
+it,FLEURS,Qwen3-ASR 1.7B,398,399,
+it,FLEURS,GigaAM Multi v2,398,399,
+it,Common Voice 17,Google (MLKit Basic),399,400,
+it,Common Voice 17,Apple (Dictation),399,400,
+it,MLS,Apple (Dictation),399,400,
+ar,FLEURS,Apple (Dictation),393,400,
+ar,Casablanca (EG),Apple (Dictation),399,400,
+ar,Casablanca (EG),Whisper Large v3,386,400,
+ar,MGB-2,Apple (Dictation),397,400,
+fr,FLEURS,Apple (Dictation),399,400,
+fr,FLEURS,GigaAM Multi v2,399,400,
+de,FLEURS,Whisper Large v3,399,400,
+de,FLEURS,Whisper Large v3 Turbo,399,400,
+de,FLEURS,Parakeet TDT 0.6B v3,391,400,
+de,FLEURS,GigaAM Multi v2,397,400,
+de,Common Voice 17,Apple (Dictation),399,400,
+de,VoxPopuli,Apple (Dictation),399,400,
+bn,FLEURS,Apple (Speech),400,400,uroman
+bn,FLEURS,Whisper Tiny,400,400,uroman
+bn,FLEURS,Whisper Base,400,400,uroman
+bn,FLEURS,Whisper Large v3,399,400,
+bn,Common Voice 17,Apple (Speech),400,400,uroman
+bn,Common Voice 17,Whisper Tiny,400,400,uroman
+bn,Common Voice 17,Whisper Base,400,400,uroman
+bn,Common Voice 27,Apple (Speech),400,400,uroman
+bn,Common Voice 27,Whisper Tiny,400,400,uroman
+bn,Common Voice 27,Whisper Base,400,400,uroman
+bn,IndicVoices,Apple (Speech),400,400,uroman
+bn,IndicVoices,Whisper Tiny,400,400,uroman
+bn,IndicVoices,Google Chirp 3,395,400,
+id,FLEURS,Whisper Base,399,400,
+id,FLEURS,Whisper Large v3,399,400,
+id,FLEURS,Whisper Large v3 Turbo,399,400,
+te,FLEURS,Apple (Speech),400,400,uroman
+te,FLEURS,Whisper Tiny,400,400,uroman
+te,FLEURS,Whisper Base,400,400,uroman
+te,FLEURS,Whisper Large v3,399,400,
+te,Common Voice 17,Apple (Speech),49,49,uroman
+te,Common Voice 17,Whisper Tiny,49,49,uroman
+ta,FLEURS,Apple (Speech),400,400,uroman
+ta,FLEURS,Whisper Large v3,396,400,
+ta,FLEURS,omniASR-LLM-7B,399,400,
+ta,FLEURS,omniASR-CTC-300M,399,400,
+ta,FLEURS,Google Chirp 3,395,400,
+ta,Common Voice 17,Apple (Speech),393,393,uroman
+kn,FLEURS,Apple (Speech),400,400,uroman
+kn,FLEURS,Whisper Tiny,400,400,uroman
+ml,FLEURS,Apple (Speech),400,400,uroman
+ml,FLEURS,Whisper Tiny,400,400,uroman
+ml,FLEURS,Whisper Base,400,400,uroman
+ml,FLEURS,Whisper Large v3,398,400,
+ml,FLEURS,omniASR-LLM-7B,399,400,
+ml,FLEURS,omniASR-CTC-300M,399,400,
+ml,Common Voice 17,Apple (Speech),400,400,uroman
+ml,Common Voice 17,Whisper Tiny,400,400,uroman
+tr,FLEURS,Apple (Dictation),399,400,
+az,FLEURS,GigaAM Multi v2,398,400,
+vi,FLEURS,Whisper Large v3,398,400,
+vi,FLEURS,Whisper Large v3 Turbo,398,400,
+fa,FLEURS,Whisper Base,397,400,
+fa,FLEURS,Whisper Large v3,397,400,
+fa,FLEURS,Whisper Large v3 Turbo,397,400,
+fa,FLEURS,Qwen3-ASR 1.7B,399,400,
+pa,FLEURS,Apple (Speech),400,400,uroman
+pa,FLEURS,Whisper Tiny,400,400,uroman
+pa,FLEURS,Whisper Base,400,400,uroman
+pa,Common Voice 17,Apple (Speech),400,400,uroman
+pa,Common Voice 17,Whisper Tiny,400,400,uroman
+pa,Common Voice 17,Whisper Base,400,400,uroman
+pa,Common Voice 27,Apple (Speech),400,400,uroman
+pa,Common Voice 27,Whisper Tiny,400,400,uroman
+pa,Common Voice 27,Whisper Base,400,400,uroman
+pa,IndicVoices,Apple (Speech),400,400,uroman
+pa,IndicVoices,Whisper Tiny,400,400,uroman
+gu,FLEURS,Apple (Speech),400,400,uroman
+gu,FLEURS,Whisper Tiny,400,400,uroman
+gu,FLEURS,Whisper Base,400,400,uroman
+gu,IndicVoices,Apple (Speech),400,400,uroman
+gu,IndicVoices,Whisper Tiny,400,400,uroman
+or,FLEURS,Apple (Speech),400,400,uroman
+or,Common Voice 17,Apple (Speech),398,398,uroman
+or,Common Voice 27,Apple (Speech),400,400,uroman
+or,IndicVoices,Apple (Speech),400,400,uroman
+or,IndicVoices,Google Chirp 3,395,400,
+as,FLEURS,Whisper Tiny,400,400,uroman
+as,FLEURS,Whisper Base,400,400,uroman
+as,FLEURS,Whisper Large v3,399,400,
+as,Common Voice 17,Whisper Tiny,400,400,uroman
+as,Common Voice 17,Whisper Base,400,400,uroman
+as,Common Voice 17,Whisper Large v3 Turbo,400,400,uroman
+as,Common Voice 27,Whisper Tiny,400,400,uroman
+as,Common Voice 27,Whisper Base,400,400,uroman
+as,Common Voice 27,Whisper Large v3 Turbo,400,400,uroman
+as,IndicVoices,Whisper Base,400,400,uroman
+as,IndicVoices,Whisper Large v3 Turbo,400,400,uroman
+as,IndicVoices,Google Chirp 3,395,400,
+th,FLEURS,Apple (Dictation),397,400,
+th,FLEURS,Whisper Large v3,395,400,
+th,FLEURS,Whisper Large v3 Turbo,395,400,
+th,FLEURS,omniASR-LLM-7B,399,400,
+th,FLEURS,omniASR-CTC-300M,399,400,
+my,FLEURS,Whisper Large v3,398,400,
+my,FLEURS,Whisper Large v3 Turbo,398,400,
+cs,FLEURS,Whisper Large v3,399,400,
+uz,FLEURS,Whisper Large v3,399,400,
+uz,FLEURS,Whisper Large v3 Turbo,399,400,
+uz,FLEURS,GigaAM Multi v2,399,400,
+nl,FLEURS,Apple (Dictation),363,364,
+nl,VoxPopuli,Apple (Dictation),398,400,
+sv,FLEURS,Apple (Dictation),398,400,
+da,FLEURS,Apple (Dictation),394,400,
+da,Common Voice 17,Apple (Dictation),399,400,
+da,FT Speech,Apple (Dictation),399,400,
+nb,FLEURS,Apple (Dictation),353,357,
+nb,Common Voice 27,Google (MLKit Basic),329,331,
+nb,NPSC (Bokmål),Apple (Dictation),399,400,
+km,FLEURS,Whisper Large v3,399,400,
+km,FLEURS,Whisper Large v3 Turbo,399,400,
+kk,FLEURS,Whisper Large v3,396,400,
+kk,FLEURS,omniASR-LLM-7B,399,400,
+kk,FLEURS,omniASR-CTC-300M,399,400,
+kk,FLEURS,GigaAM Multi v2,396,400,
+ky,FLEURS,GigaAM Multi v2,399,400,
+el,FLEURS,Whisper Large v3,399,400,
+fi,VoxPopuli,Apple (Dictation),387,400,
+mk,FLEURS,Whisper Large v3,399,400,
+he,FLEURS,Apple (Dictation),395,400,
+hy,FLEURS,Whisper Large v3,399,400,
+hy,FLEURS,GigaAM Multi v2,399,400,
+ba,Common Voice 17,Voxtral Small Transcribe 3,399,400,

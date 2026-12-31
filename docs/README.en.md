@@ -8,166 +8,241 @@
 </h1>
 
 <p align="center">
-  <strong>Speak and your words appear at the cursor.</strong><br>
-  Offline dictation for Mac in English, Russian and Ukrainian.
+  <strong>Dictate text and transcribe audio and video on your Mac.</strong><br>
+  mVoice uses <a href="https://huggingface.co/TelegramMessenger/TinyASR">TinyASR</a>, Telegram’s speech recognition system.<br>
+  It turns speech into text right on your Mac, even when you’re offline.
 </p>
 
 <p align="center">
-  <a href="https://github.com/rustam06/mVoice/releases/download/v0.4.2/mVoice-0.4.2-macOS-universal.dmg"><img src="assets/download-en.svg" width="218" alt="Download mVoice for Mac as a DMG"></a><br>
-  <a href="https://github.com/rustam06/mVoice/releases/tag/v0.4.2">Version 0.4.2</a> · 41.4 MB DMG<br>
+  <a href="https://github.com/rustam06/mVoice/releases/download/v0.5.0/mVoice-0.5.0-macOS-universal.dmg"><img src="assets/download-en.svg" width="218" alt="Download mVoice for Mac as a DMG"></a><br>
+  <a href="https://github.com/rustam06/mVoice/releases/tag/v0.5.0">Version 0.5.0</a> · 47.6 MB DMG<br>
   macOS 13 or later · Apple Silicon and Intel
 </p>
 
 <p align="center">
-  <a href="#what-it-does">Overview</a> ·
-  <a href="#why-tinyasr">Model</a> ·
+  <a href="#why-tinyasr">Model and tests</a> ·
   <a href="#installation">Install</a> ·
-  <a href="#how-to-dictate">Dictation</a> ·
+  <a href="#dictation">Dictation</a> ·
+  <a href="#transcribe-a-file">Files</a> ·
+  <a href="#languages">Languages</a> ·
   <a href="#dictionary">Dictionary</a> ·
   <a href="#privacy">Privacy</a> ·
-  <a href="#questions-and-answers">FAQ</a>
+  <a href="#questions-and-answers">Help</a>
 </p>
 
----
+**Writing a message?** Click in the chat, hold the right <kbd>⌘</kbd> key, wait for **Говорите** (Speak) and say your message. Release the key and mVoice inserts the text at your cursor. You decide when to send it.
 
-## What it does
+**Already have a recording?** Drag a voice memo or meeting video onto the mVoice icon near the clock. You’ll get a transcript with paragraph breaks. Click a word to hear that part of the recording.
 
-mVoice lives in the Mac menu bar and types in the app you’re using. Open a chat, a note in Obsidian or a task in Codex. Hold the right <kbd>⌘</kbd> key, wait for **Говорите** (Speak) and say a sentence. Release the key to insert the text. You decide when to send it.
-
-> **You say** &nbsp; “Update the readme before lunch.”<br>
-> **You get** &nbsp; Update the README before lunch.
-
-- **Work offline.** Your Mac turns speech into text, even on a flight with no Wi-Fi.
-- **Download once.** All three languages come with the app. No account or extra downloads needed.
-- **Take a breath.** Pause, think and continue. mVoice inserts the whole thought when you finish.
-- **Get names right.** Add a spelling to the [dictionary](#dictionary) once. Five entries, including README, come with the app.
+English, Russian and Ukrainian are built in. [Download other languages](#languages) as you need them. mVoice is an independent app. You can use it without an account or the Telegram app. The menus are in Russian.
 
 ## Why TinyASR
 
-mVoice uses [Telegram’s TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) to turn speech into text. We wanted you to be able to download the whole app over a phone hotspot and start dictating in any of the three languages.
+TinyASR includes a speech recognition library and a set of compact models. mVoice starts recognizing speech while you’re still talking. It adds punctuation automatically. When you transcribe a file, TinyLID identifies the language and TinyPAR breaks long transcripts into paragraphs.
 
-### 1. The model fits in 38.3 MB
-
-For comparison, OpenAI’s Whisper Large v3 takes up **3.10 GB** on disk, about **81 times** as much. The entire mVoice installer, model included, is **41.4 MB**.
+We chose TinyASR for its speed, small size and accuracy in Russian. In the [authors’ Mac M5 Pro benchmark](https://dkaraush.github.io/tinyasr/benchmark.html), it processed about two minutes of audio per second. With 4-bit model weights, **one 38.3 MB file covers English, Russian and Ukrainian.**
 
 <p align="center">
-  <img src="assets/model-sizes.svg" width="680" alt="Model files on disk. TinyASR 38.3 MB, Whisper Small 488 MB, Whisper Large v3 Turbo 1.62 GB, Whisper Large v3 3.10 GB.">
+  <img src="assets/model-sizes.svg" width="680" alt="Model files on disk. TinyASR 38.3 MB, Whisper Small 488 MB, GigaAM Multi v2 1.57 GB, Whisper Large v3 Turbo 1.62 GB, Whisper Large v3 3.10 GB.">
 </p>
 
-### 2. Three languages in one file
+### How often do the models make mistakes?
 
-Write a work email in English, reply to a friend in Ukrainian and take notes in Russian. Just pick the language from the menu. Your keyboard layout can stay the same.
+On the English FLEURS recordings, TinyASR made about **8 errors per 100 words**. Whisper Small made about 7, Sber’s GigaAM about 5, Whisper Large v3 about 4 and Google Chirp 3 about 3.
 
-### 3. How accurate is it?
+The [TinyASR authors’ benchmark](https://dkaraush.github.io/tinyasr/benchmark.html) used 400 short recordings per language for this comparison. **Word error rate (WER, %)** counts substitutions, omissions and extra words. Lower is better. A dash means no score was reported.
 
-On Russian recordings in the FLEURS dataset, TinyASR averaged **5 errors per 100 words** and Whisper Small averaged **10**. On Ukrainian, TinyASR came close to Whisper Large v3 Turbo. Here are the [TinyASR team’s results](https://dkaraush.github.io/tinyasr/benchmark.html) for all three languages. Lower is better.
+**Size** refers to the model file on disk. The ≈ symbol marks an estimated download size. Google Chirp 3 processes speech in the cloud.
 
-| Model | File size | English | Russian | Ukrainian |
+| Model | Size | English | Russian | Ukrainian |
 |:--|--:|--:|--:|--:|
-| **TinyASR (in mVoice)** | **38.3 MB** | **7.77** | **5.11** | **6.55** |
-| Whisper Small | 488 MB | 6.69 | 10.01 | 20.52 |
-| Whisper Large v3 Turbo | 1.62 GB | 4.69 | 3.65 | 6.87 |
-| Whisper Large v3 | 3.10 GB | 4.09 | 3.37 | 5.85 |
+| **TinyASR** | **38.3 MB** | **7.77** | **5.11** | **6.55** |
+| GigaAM Multi v2 | 1.57 GB | 4.95 | 2.70 | — |
+| Google ML Kit Basic | ≈50 MB | 11.62 | 11.57 | — |
+| Google Chirp 3 | Cloud | 3.38 | 2.01 | 3.70 |
+| Apple Speech | ≈182 MB | 7.43 | — | — |
+| Apple Dictation | ≈540 MB | 12.12 | 10.75 | 12.94 |
+| Whisper Tiny | 78 MB | 14.15 | 34.55 | 60.96 |
+| Whisper Base | 148 MB | 11.67 | 20.18 | 39.50 |
+| Whisper Small | 488 MB | 6.69 | 10.01 | 20.52 |
+| Whisper Large v3 Turbo | 1.62 GB | 4.69 | 3.65 | 6.87 |
+| Whisper Large v3 | 3.10 GB | 4.09 | 3.37 | 5.85 |
+| Parakeet TDT 0.6B v3 | ≈1.2 GB | 4.85 | 4.81 | 6.60 |
 
-Even Whisper Tiny (78 MB) and Base (148 MB) take more space. On the same Russian recordings they averaged about 35 and 20 errors per 100 words, respectively.
+**Why not use Sber’s GigaAM?** [GigaAM Multilingual v2](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2) made fewer errors across all five Russian and six English tests that covered both models. It even outperformed Whisper Large v3 on Russian FLEURS. Its [model weights](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/tree/main) take up **1.57 GB**, about **41 times** the size of the three-language file in mVoice. Ukrainian is absent from GigaAM’s list of 21 languages.
 
-**Where does Whisper do better?** Large v3 was more accurate in all three languages on this dataset, with the biggest gap in English. We chose TinyASR for its accuracy in Russian and Ukrainian and because it lets us fit all three languages into one small download.
+Speed also matters for everyday dictation. In one second on the M5 Pro, TinyASR processed **120 seconds of audio** and GigaAM processed **31.3 seconds**. TinyASR keeps mVoice small while including all three languages from the start.
 
-### 4. What happens when you release the key?
-
-Your Mac starts processing speech while you talk. In [our Apple M4 test](MEASUREMENTS.md), the text was ready **63 ms** after a five-second phrase ended, including dictionary replacements. That’s less than a tenth of a second. The timing excludes microphone latency and insertion into the editor.
+**How much RAM does it take?** [Telegram](https://huggingface.co/TelegramMessenger/TinyASR) estimates about 100 MiB for one TinyASR model. That excludes the rest of the app. The benchmark provides no comparable RAM measurements for GigaAM or the other models. A 41-fold difference in file size doesn’t imply a 41-fold difference in RAM usage.
 
 <details>
-<summary><strong>How we measured performance and where the numbers come from</strong></summary>
+<summary><strong>Compare Common Voice 17 and 27</strong></summary>
 
-**Accuracy.** Word error rate (WER) counts missing, incorrect and extra words per 100 reference words. The TinyASR team [compared the models](https://dkaraush.github.io/tinyasr/benchmark.html) on the same recordings.
+**Common Voice 17.** On these recordings, TinyASR outperformed Whisper Large v3 in Ukrainian and Whisper Small in English.
 
-The results change with the dataset. On **Common Voice 27**, for example, TinyASR and Whisper Large v3 scored almost identically on Russian.
+| Model | Size | English | Russian | Ukrainian |
+|:--|--:|--:|--:|--:|
+| **TinyASR** | **38.3 MB** | **13.48** | **7.58** | **8.57** |
+| GigaAM Multi v2 | 1.57 GB | 7.03 | 2.09 | — |
+| Google ML Kit Basic | ≈50 MB | 22.32 | 15.29 | — |
+| Google Chirp 3 | Cloud | 8.92 | 4.18 | 6.46 |
+| Apple Speech | ≈182 MB | 11.67 | — | — |
+| Apple Dictation | ≈540 MB | 20.43 | 14.17 | 15.17 |
+| Whisper Tiny | 78 MB | 29.44 | 49.09 | 63.24 |
+| Whisper Base | 148 MB | 21.66 | 35.59 | 48.63 |
+| Whisper Small | 488 MB | 14.89 | 17.14 | 30.30 |
+| Whisper Large v3 Turbo | 1.62 GB | 10.36 | 5.73 | 13.38 |
+| Whisper Large v3 | 3.10 GB | 8.50 | 5.17 | 10.60 |
+| Parakeet TDT 0.6B v3 | ≈1.2 GB | 6.66 | 6.45 | 4.88 |
 
-| Model | English | Russian | Ukrainian |
-|:--|--:|--:|--:|
-| **TinyASR** | **16.51%** | **6.16%** | **9.16%** |
-| Whisper Small | 16.64% | 14.93% | 33.57% |
-| Whisper Large v3 Turbo | 19.20% | 6.34% | 15.36% |
-| Whisper Large v3 | 11.49% | 6.10% | 13.35% |
+**Common Voice 27.** On Russian recordings, TinyASR and Whisper Large v3 were close at 6.16% and 6.10% respectively.
 
-These benchmarks evaluate the models. Your microphone, surroundings and vocabulary also affect the text you get in mVoice.
+| Model | Size | English | Russian | Ukrainian |
+|:--|--:|--:|--:|--:|
+| **TinyASR** | **38.3 MB** | **16.51** | **6.16** | **9.16** |
+| GigaAM Multi v2 | 1.57 GB | 8.08 | 1.95 | — |
+| Google ML Kit Basic | ≈50 MB | 26.87 | 13.17 | — |
+| Google Chirp 3 | Cloud | 10.96 | 4.66 | 7.64 |
+| Apple Speech | ≈182 MB | 14.70 | — | — |
+| Apple Dictation | ≈540 MB | 22.45 | 14.20 | 17.19 |
+| Whisper Tiny | 78 MB | 34.20 | 43.86 | 66.50 |
+| Whisper Base | 148 MB | 28.23 | 35.87 | 55.76 |
+| Whisper Small | 488 MB | 16.64 | 14.93 | 33.57 |
+| Whisper Large v3 Turbo | 1.62 GB | 19.20 | 6.34 | 15.36 |
+| Whisper Large v3 | 3.10 GB | 11.49 | 6.10 | 13.35 |
+| Parakeet TDT 0.6B v3 | ≈1.2 GB | 8.71 | 5.85 | 6.27 |
 
-**File sizes.** We compared the 4-bit [en-ru-uk.tzf](https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models) file with whisper.cpp’s [Small](https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-small.bin), [Large v3 Turbo](https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-large-v3-turbo.bin) and [Large v3](https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-large-v3.bin) files. Smaller compressed versions of Whisper are available too.
+Google ML Kit Basic runs on the device. Google Chirp 3 runs in the cloud. The authors tested Apple Speech and Apple Dictation separately. Apple Dictation was scored on 399 of the 400 Russian clips in this test. Your microphone, accent, background noise and proper names can all affect the result.
 
-**Speed.** We ran the same synthesized Russian phrase 30 times on an Apple M4 with the five built-in dictionary rules in mVoice 0.4.0. The median time from the end of the audio to the final text was 63 ms. We haven’t compared the speed of these models on the same Mac.
+</details>
+
+<details>
+<summary><strong>Mac performance, model sizes, memory and all 209 tests</strong></summary>
+
+In the [authors’ Mac M5 Pro test](https://dkaraush.github.io/tinyasr/benchmark.html), TinyASR processed about 120 seconds of audio per second. Whisper Tiny processed 124, Small 65.5, Large v3 Turbo 40.4 and Large v3 18.9. On the Samsung Galaxy Z Fold7, TinyASR processed 38.7 seconds of audio per second and Google ML Kit Basic processed 12.5. Implementations vary. These figures measure model throughput, so they won’t tell you exactly when text will appear in your editor.
+
+[In our own mVoice test](MEASUREMENTS.md) on an Apple M4, text was ready 63 ms after the audio ended. That was the median of 30 runs with one synthesized phrase in mVoice 0.4.0, excluding microphone and insertion latency.
+
+**Size sources.** We used the 4-bit [en-ru-uk.tzf](https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models) file bundled with mVoice, model.safetensors for GigaAM and the [ggml files from whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp/tree/main) for Whisper. Compression and format affect size. The benchmark may use different formats of the same models.
+
+**RAM usage.** The [whisper.cpp authors](https://github.com/ggml-org/whisper.cpp#memory-usage) estimate about 273 MB for Tiny, 388 MB for Base, 852 MB for Small and 3.9 GB for the Large family. These figures apply to that runtime. A direct comparison with TinyASR and GigaAM would require measuring peak memory on the same Mac with the same recordings.
+
+[Telegram model card data](tinyasr-card.csv) · [Full results and methodology](BENCHMARKS.md) · [Word errors](tinyasr-wer.csv) · [Character errors](tinyasr-cer.csv)
 
 </details>
 
 ## Installation
 
-1. [Download the DMG](https://github.com/rustam06/mVoice/releases/download/v0.4.2/mVoice-0.4.2-macOS-universal.dmg), open it and drag mVoice onto the Applications folder.
-2. Open mVoice from Applications. Look for the microphone icon near the clock in your menu bar. You can now eject the disk image.
-3. Allow microphone access and text entry. If macOS asks you to choose apps, select the editors you use. If no prompt appears, click the microphone icon for guidance.
+1. [Download the DMG](https://github.com/rustam06/mVoice/releases/download/v0.5.0/mVoice-0.5.0-macOS-universal.dmg), open it and drag mVoice onto the Applications folder.
+2. Open mVoice from Applications. Look for the six vertical bars near the clock in your menu bar. You can now eject the disk image.
+3. Allow microphone access and text entry. If macOS asks you to choose apps, select the editors you use. If no prompt appears, click the mVoice icon for guidance.
 
-[ZIP, 38.8 MB](https://github.com/rustam06/mVoice/releases/download/v0.4.2/mVoice-0.4.2-macOS-universal.zip) · [SHA-256 checksums](https://github.com/rustam06/mVoice/releases/download/v0.4.2/SHA256SUMS)
+[ZIP, 43.9 MB](https://github.com/rustam06/mVoice/releases/download/v0.5.0/mVoice-0.5.0-macOS-universal.zip) · [SHA-256 checksums](https://github.com/rustam06/mVoice/releases/download/v0.5.0/SHA256SUMS)
 
 > [!IMPORTANT]
 > **If macOS can’t verify the developer.** This build has an ad hoc signature and hasn’t been notarized by Apple. If you trust the source and are sure the file is genuine, try opening it once, then go to **System Settings → Privacy & Security**. Find mVoice and click **Open Anyway**. This exception applies only to mVoice. [Apple’s instructions](https://support.apple.com/en-us/102445)
 >
 > If macOS reports damage or malware, do not open the file.
 
-**Upgrading from 0.4.1 or earlier?** The update feed has moved. Choose **Выйти** (Quit) in the old app and install 0.4.2 manually once. Your dictionary and recording mode will carry over. macOS may ask for permissions again.
+**Upgrading mVoice?** Choose **Выйти** (Quit) in the old app and replace it in Applications. Versions before 0.4.2 use the old update feed, so download the installer manually. Your dictionary and recording mode will carry over. macOS may ask for permissions again.
 
-## How to dictate
+To check for new versions, choose **Проверить обновления…** (Check for updates) in the menu. You decide when to install an update.
 
-1. Click where you want the text to go.
-2. Hold the <kbd>⌘</kbd> key **to the right of the space bar** and wait for **Говорите** (Speak).
-3. Say your sentence and release the key. The text appears at the cursor.
+## Dictation
 
-Changed your mind? Press <kbd>Esc</kbd> while recording to cancel.
+1. Click where you want the text to appear, such as a note, a chat or the Codex message field.
+2. Hold the <kbd>⌘</kbd> key **to the right of the space bar**. Wait for **Говорите** (Speak).
+3. Speak at your own pace. Pause as long as you need. Release the key to insert the whole phrase once.
+
+Press <kbd>Esc</kbd> during recording to cancel. Switching fields cancels insertion.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/menu-dark.png">
-    <img src="assets/menu-light.png" width="378" alt="The mVoice menu with recording modes, dictation language, dictionary, and update check">
+    <img src="assets/menu-light.png" width="378" alt="mVoice menu with two dictation modes, language selection and the Transcribe a file command">
   </picture>
 </p>
 
-| To do this | Choose this menu item |
-|:--|:--|
-| Dictate without holding a key | **Нажать для старта и остановки** (Press to start and stop). Tap the right <kbd>⌘</kbd> once to start and again to finish. |
-| Switch languages | **Язык диктовки** (Dictation language). Choose **Русский**, **English** or **Українська**. |
-| Check for updates | **Проверить обновления…** (Check for updates). If there’s an update, open its release page. If the check fails, choose **Все версии** (All releases). |
+For longer notes, choose **Нажать для старта и остановки** (Press to start and stop). Tap the right <kbd>⌘</kbd> once to start and again to finish. mVoice remembers your recording mode.
 
-The menus are in Russian. Each time you launch mVoice, Russian is selected for dictation. Choose one language per recording. There’s no automatic language detection or translation.
+## Transcribe a file
+
+Drag one recording onto the **six vertical bars** in the menu bar. Release it when you see **Отпустите, чтобы расшифровать** (Drop to transcribe). You can also click the icon and choose **Расшифровать файл…** (Transcribe a file).
+
+<p align="center">
+  <img src="assets/drop.gif" width="680" alt="A voice memo dragged to mVoice triggers the drop hint, progress bar and transcript."><br>
+  <sub>Illustrated example. Actual processing time varies.</sub>
+</p>
+
+Use **M4A, MP3 or WAV** audio, or **MP4, MOV or M4V** video with an audio track macOS can decode. mVoice transcribes spoken words. It doesn’t analyze video frames or transcribe music into notation.
+
+mVoice picks **one language for the entire file**. If you dictate in English and receive a recording in Russian, your microphone language stays the same. A recording that mixes languages may contain errors. To try again, choose **Язык записи** (Recording language).
+
+Animated bars indicate language detection. A percentage shows transcription progress. Dictation becomes available again when processing finishes or you cancel it.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/transcript-dark.png">
+    <img src="assets/transcript-light.png" width="624" alt="A meeting transcript with the current word highlighted, the player at 00:12, and controls for language, export and copying">
+  </picture>
+</p>
+
+| To | How |
+|:--|:--|
+| Find a phrase | Press <kbd>⌘</kbd> + <kbd>F</kbd>. Jump to the next match with <kbd>⌘</kbd> + <kbd>G</kbd> |
+| Replay a passage | Click a word to play from its approximate position |
+| Copy text | Choose **Скопировать всё** (Copy all) or select a passage and press <kbd>⌘</kbd> + <kbd>C</kbd> |
+| Save a document | Choose **Экспорт** (Export) and select PDF, TXT or Markdown |
+
+PDF, TXT and copied text have no timestamps. Markdown adds a timestamp to each paragraph when there’s more than one. **Save the text before closing the window.** mVoice keeps no transcript history.
+
+## Languages
+
+**For dictation**, open **Язык диктовки** (Dictation language) and choose your language. You can keep your keyboard layout. Dictation defaults to Russian each time you launch mVoice.
+
+**To add a language**, choose **Язык диктовки → Ещё языки…** (Dictation language → More languages), search for the language and click **Скачать** (Download). There are 35 optional packs. Including the built-in languages, you can choose from 94 options counting regional and script variants.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.png">
+    <img src="assets/languages-light.png" width="560" alt="Language search, the installed French and German pack and buttons for downloading additional packs">
+  </picture>
+</p>
+
+**For a file**, mVoice offers to download the missing pack. Click **Скачать и расшифровать** (Download and transcribe). Processing resumes automatically. French and German, for example, share one 32.3 MB pack. Download it once to use both languages offline.
+
+In **Ещё языки…**, you can repair a damaged pack or remove the whole pack. Switch your dictation language to a different pack before removing the active one. mVoice transcribes speech in its original language and does not translate.
 
 ## Dictionary
 
-If you keep correcting the same word, save a replacement. The dictionary checks your text just before insertion. It can fix a product name or expand a phrase like “my sign off” into “Best wishes, Anna”.
+The dictionary fixes recurring names, app names and abbreviations **before inserting dictated text**. These rules don’t affect file transcripts.
 
-Click the microphone icon and choose **Словарь…** (Dictionary). Five entries are ready to use. The left column shows what mVoice looks for. The right column shows what it will type.
+> **You say** “Open the read me file.”<br>
+> **With the rule below** Open the README file.
+
+Open **Словарь…** (Dictionary) from the mVoice menu. Five examples are built in.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/dictionary-dark.png">
-    <img src="assets/dictionary-light.png" width="646" alt="Dictionary search and five built-in replacements for README, GitHub, Codex, ChatGPT, and mVoice">
+    <img src="assets/dictionary-light.png" width="600" alt="Searchable dictionary with five built-in replacements">
   </picture>
 </p>
 
 ### Add a replacement
 
-Suppose you say “Update the README file” and get “Update the read me file”.
-
 1. Click **Добавить** (Add).
 2. In **Что слышит приложение** (What the app hears), enter `read me file`. Separate alternate spellings with commas.
 3. In **Как писать** (What to write), enter `README file` and click **Сохранить** (Save).
 
-The screenshot shows the same steps for two Russian spellings of Obsidian.
+The same steps work for names. Here, two Russian spellings become Obsidian.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/replacement-dark.png">
-    <img src="assets/replacement-light.png" width="448" alt="New replacement form with обсидиан and обсидиэн in the first field and Obsidian in the second">
+    <img src="assets/replacement-light.png" width="448" alt="New replacement form with two Russian spellings for Obsidian">
   </picture>
 </p>
-
-Changes take effect on your next dictation. There’s no need to restart mVoice.
 
 <details>
 <summary><strong>Edit, delete or disable replacements</strong></summary>
@@ -183,10 +258,10 @@ The dictionary matches whole words and ignores capitalization.
 
 ## Privacy
 
-- The microphone is active only during dictation.
-- mVoice processes speech on your Mac. It doesn’t upload audio or text, keep a dictation history or use the clipboard to insert text.
-- Your recording mode and dictionary settings stay on your Mac.
-- mVoice goes online only when you choose **Проверить обновления…** (Check for updates). It requests a list of releases from GitHub without sending your dictionary, audio or text.
+- Dictation and file transcription run on your Mac. File transcription does not use the microphone. mVoice keeps no recording or transcript history.
+- Dictation leaves the clipboard untouched. File transcripts go to the clipboard only when you copy them. Export saves a file to the location you choose.
+- Your dictation mode, dictionary and downloaded packs stay on your Mac. Packs are stored in `~/Library/Application Support/mVoice/Languages`.
+- On your request, mVoice checks GitHub for releases or downloads a language pack from Hugging Face. It does not send recordings, text or your dictionary.
 
 <details>
 <summary><strong>Why does mVoice need permission to control other apps?</strong></summary>
@@ -202,7 +277,7 @@ This permission allows more than text entry. If macOS offers a choice, grant acc
 <details>
 <summary><strong>Why didn’t the text appear?</strong></summary>
 
-Click the microphone icon in the menu bar. The message at the top can help explain what happened.
+Click the mVoice icon in the menu bar. The message at the top can help explain what happened.
 
 - Switching windows or fields during dictation cancels insertion.
 - Dictation is disabled in password fields.
@@ -218,7 +293,7 @@ If the editor didn’t confirm insertion, check the text first. To avoid duplica
 
 Wait for **Говорите** (Speak). It appears when mVoice starts receiving audio. A Bluetooth headset sometimes takes a moment to connect.
 
-For quiet audio, click the microphone icon → **Выбрать микрофон…** (Choose microphone) and check that the input level moves when you speak. If it does, check the dictation language.
+For quiet audio, click the mVoice icon → **Выбрать микрофон…** (Choose microphone) and check that the input level moves when you speak. If it does, check the dictation language.
 
 If mVoice misses a short word, it may process the same audio once more on your Mac. You don’t need to repeat the word. The app inserts the result only once.
 
@@ -242,9 +317,9 @@ Earlier macOS versions may list this under **Accessibility**. See Apple’s guid
 
 - mVoice is an independent project built with Swift and AppKit.
 - It uses a Zipformer model with 4-bit weights (INT4), the [TinyASR engine](https://github.com/dkaraush/tinyasr) and Silero VAD for voice activity detection.
-- The DMG and ZIP contain the same app for Apple Silicon and Intel, including the model and voice detector.
+- The DMG and ZIP contain the same app for Apple Silicon and Intel, including the base model, voice detector, TinyLID for file language detection and TinyPAR for paragraph breaks.
 - The app has an ad hoc signature without a Developer ID.
-- We tested microphone dictation on an Apple M4 running macOS 27.3.1. Intel tests ran through Rosetta. We haven’t tested on a physical Intel Mac or older versions of macOS.
+- We tested microphone dictation on an Apple M4 running macOS 27.3.1 using the same code under the previous version number. Intel tests ran through Rosetta. We haven’t tested on a physical Intel Mac or older versions of macOS.
 - Windows and Linux builds are not available yet.
 
 On the [releases page](https://github.com/rustam06/mVoice/releases), choose the **DMG** or **ZIP** named after the app. GitHub’s **Source code** archives contain only documentation, images and licenses. The source lives in a separate private repository.

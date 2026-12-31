@@ -5,9 +5,11 @@ mVoice — независимый проект. Лицензия MIT прило�
 ## TinyASR
 
 - [Движок dkaraush/tinyasr](https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84), собранный из исходников с C API и стандартной библиотекой Rust.
-- [Модель распознавания TelegramMessenger/TinyASR](https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models), файл `en-ru-uk.tzf`.
+- [Модель распознавания TelegramMessenger/TinyASR](https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models), встроенный файл `en-ru-uk.tzf` и дополнительные пакеты той же ревизии, загружаемые по выбору пользователя.
 
 Движок и модель распространяются на условиях [Apache License 2.0](Apache-2.0.txt). В закреплённых версиях [движка](https://github.com/dkaraush/tinyasr/blob/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/LICENSE) и [модели](https://huggingface.co/TelegramMessenger/TinyASR/blob/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/LICENSE) одинаковый текст лицензии. Отдельных файлов NOTICE нет.
+
+Для импорта аудио используются также модели [TinyLID и TinyPAR](https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models) из той же поставки TinyASR под Apache-2.0.
 
 ## Источники данных
 
