@@ -2,9 +2,9 @@
 
 # TinyASR · результаты тестов / benchmark data
 
-Данные авторов TinyASR из [карточки модели Telegram](https://huggingface.co/TelegramMessenger/TinyASR#models--benchmarks) и [таблицы тестов](https://github.com/dkaraush/tinyasr/blob/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/benchmark.html) для версии движка в mVoice 0.6.4. Для снимков в README выбраны шесть моделей, строки FLEURS и результаты на M5 Pro. Строки и столбцы поменяли местами для удобства чтения. [Замеры самого приложения](MEASUREMENTS.md) приведены отдельно.
+Данные авторов TinyASR из [карточки модели Telegram](https://huggingface.co/TelegramMessenger/TinyASR#models--benchmarks) и [таблицы тестов](https://github.com/dkaraush/tinyasr/blob/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/benchmark.html) для версии движка в mVoice 0.6.4. Для сравнения в README выбраны шесть моделей, строки FLEURS и результаты на M5 Pro. Строки и столбцы поменяли местами для удобства чтения. [Замеры самого приложения](MEASUREMENTS.md) приведены отдельно.
 
-The results come from [Telegram’s model card](https://huggingface.co/TelegramMessenger/TinyASR#models--benchmarks) and the [TinyASR benchmark](https://github.com/dkaraush/tinyasr/blob/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/benchmark.html) for the engine revision used in mVoice 0.6.4. The README screenshots show six models from the FLEURS and M5 Pro results, with rows and columns swapped for readability. [App measurements](MEASUREMENTS.md) are separate.
+The results come from [Telegram’s model card](https://huggingface.co/TelegramMessenger/TinyASR#models--benchmarks) and the [TinyASR benchmark](https://github.com/dkaraush/tinyasr/blob/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/benchmark.html) for the engine revision used in mVoice 0.6.4. The README compares six models from the FLEURS and M5 Pro results, with rows and columns swapped for readability. [App measurements](MEASUREMENTS.md) are separate.
 
 | Данные / Data | Содержание / Contents |
 |:--|:--|
@@ -96,9 +96,9 @@ A rate of 120× means 120 seconds of audio processed per second of computation. 
 | MAI Transcribe 2.5 | Cloud | API | — | — | — |
 | Voxtral Small Transcribe 3 | Cloud | API | — | — | — |
 
-В столбце Download сохранены оценки авторов теста. В README мы указываем размер файлов, если он известен. После распаковки [en-ru-uk.tzf](https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models) занимает 38 257 705 байт, а [веса GigaAM Multilingual v2](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/tree/main) — 1,57 ГБ. Объём оперативной памяти зависит также от движка и рабочих буферов. Сопоставимых замеров памяти в таблице авторов нет.
+В столбце Download сохранены оценки авторов теста. В README мы указываем размер файлов, если он известен. После распаковки [en-ru-uk.tzf](https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models) занимает 38 257 705 байт, а [веса GigaAM Multilingual v2](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/tree/main) — 1,57 ГБ. Для Whisper использованы [файлы whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp/tree/main) ggml-small.bin и ggml-large-v3.bin. Для диктовки Apple и Parakeet приведены оценки загрузки из таблицы. Размер зависит от формата и сжатия. Сопоставимых замеров памяти в таблице авторов нет.
 
-The Download column preserves the benchmark estimates. The README uses file sizes where available. The unpacked en-ru-uk.tzf is 38,257,705 bytes and GigaAM Multilingual v2 weights take up 1.57 GB. RAM usage also depends on the runtime and working buffers. The benchmark provides no comparable memory measurements.
+The Download column preserves the benchmark estimates. The README uses file sizes where available. The unpacked en-ru-uk.tzf is 38,257,705 bytes and GigaAM Multilingual v2 weights take up 1.57 GB. Whisper sizes refer to [whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp/tree/main) files ggml-small.bin and ggml-large-v3.bin. Apple Dictation and Parakeet use the download estimates above. Sizes vary by format and compression. The benchmark provides no comparable memory measurements.
 
 ### Источники / Sources
 

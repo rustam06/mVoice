@@ -29,9 +29,9 @@
 
 ## Почему TinyASR
 
-Расшифровка в mVoice работает на базе [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) — системы распознавания речи от Telegram. Она превращает речь в текст прямо на твоём Mac, приватно и без интернета.
+Расшифровка в mVoice работает на базе [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) — системы распознавания речи от Telegram. Она превращает речь в текст прямо на твоём Mac, приватно и без интернета. Аккаунт и приложение Telegram не нужны.
 
-Мы выбрали TinyASR за сочетание скорости, компактности и точности на русском. **Одна модель на 38,3 МБ** распознаёт русский, английский и украинский. Аккаунт и приложение Telegram не нужны.
+Мы выбрали TinyASR за сочетание скорости, компактности и точности на русском. **Одна модель на 38,3 МБ** распознаёт русский, английский и украинский. Файл Whisper Small занимает примерно в 13 раз больше места, а Whisper Large v3 — в 81 раз.
 
 В [тестах авторов TinyASR](https://dkaraush.github.io/tinyasr/benchmark.html) на M5 Pro модель обрабатывала **две минуты аудио за секунду**. На русских записях FLEURS у неё около 5 ошибок на 100 слов, у Whisper Large v3 и GigaAM — по 3, у диктовки Apple — 11.
 
@@ -41,12 +41,12 @@
     <img src="docs/assets/tinyasr-wer-light.png" width="404" alt="Ошибки на 100 слов в FLEURS. У TinyASR на русском 5,11, английском 7,77, украинском 6,55. Сравнение с Apple, Whisper, Parakeet и GigaAM.">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/tinyasr-speed-dark.png">
-    <img src="docs/assets/tinyasr-speed-light.png" width="316" alt="Скорость на M5 Pro. TinyASR — 120×, диктовка Apple — 34,4×, Whisper Small — 65,5×, Whisper Large v3 — 18,9×, Parakeet — 67,1×, GigaAM — 31,3×.">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/model-sizes-dark.svg">
+    <img src="docs/assets/model-sizes.svg" width="354" alt="Размеры моделей и скорость на M5 Pro. Telegram (tinyasr) 38,3 МБ (120×), Apple (Dictation) ≈540 МБ (34,4×), Whisper Small 488 МБ (65,5×), Whisper Large v3 3,10 ГБ (18,9×), Parakeet TDT 0.6B v3 ≈1,2 ГБ (67,1×), GigaAM Multi v2 1,57 ГБ (31,3×).">
   </picture>
 </p>
 
-<sub>WER — ошибки на 100 слов, чем меньше, тем лучше. 120× означает 120 секунд аудио за секунду вычислений. <a href="docs/BENCHMARKS.md">Все результаты</a></sub>
+<sub>WER — ошибки на 100 слов. 120× — две минуты аудио за секунду. Size — размер файла. Знаком ≈ отмечен примерный объём загрузки. <a href="docs/BENCHMARKS.md">Все результаты</a></sub>
 
 ## Диктовка
 

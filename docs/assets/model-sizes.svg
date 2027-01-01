@@ -1,38 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="241" viewBox="0 0 680 241" role="img" aria-labelledby="title desc">
-  <title id="title">TinyASR · GigaAM · Whisper</title>
-  <desc id="desc">TinyASR — 38.3 MB, Whisper Small — 488 MB, GigaAM Multi v2 — 1.57 GB, Whisper Large v3 Turbo — 1.62 GB, Whisper Large v3 — 3.10 GB.</desc>
-  <rect x="1" y="1" width="678" height="239" rx="20" fill="#fff" stroke="#000" stroke-opacity=".16"/>
-  <rect x="13" y="13" width="654" height="43" rx="11" fill="#000" opacity=".055"/>
-  <g fill="#1a1a1a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">
-    <g transform="translate(27 0)">
-      <text y="41" fill="#000" font-weight="700">TinyASR</text>
-      <text y="84">Whisper Small</text>
-      <text y="127">GigaAM Multi v2</text>
-      <text y="170">Whisper Large v3 Turbo</text>
-      <text y="213">Whisper Large v3</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="354" height="248" viewBox="0 0 354 248" role="img" aria-labelledby="title desc">
+  <title id="title">Model size and speed on an Apple M5 Pro</title>
+  <desc id="desc">File sizes or estimated downloads (≈) and seconds of audio processed per second. Bars show speed relative to TinyASR.</desc>
+  <defs><clipPath id="frame"><rect width="354" height="248" rx="14"/></clipPath></defs>
+  <g clip-path="url(#frame)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#0f172a">
+    <rect width="354" height="248" fill="#ffffff"/>
+    <rect width="354" height="43" fill="#f8fafc"/>
+    <rect y="43" width="354" height="34" fill="#f1f5f9"/>
+    <g fill="#334155" font-weight="700">
+      <text x="15" y="28" font-size="15">Mac · M5 Pro</text>
+      <text x="252" y="28" text-anchor="end" font-size="13">Size ↓</text>
+      <text x="341" y="28" text-anchor="end" font-size="13">Speed ↑</text>
     </g>
-    <g transform="translate(650 0)" text-anchor="end" font-weight="600">
-      <text y="41" fill="#000">38.3 MB</text>
-      <text y="84">488 MB</text>
-      <text y="127">1.57 GB</text>
-      <text y="170">1.62 GB</text>
-      <text y="213">3.10 GB</text>
+    <path d="M0 43.5H354" stroke="#e2e8f0"/>
+    <g font-weight="700">
+      <text x="15" y="65">Telegram (tinyasr)</text>
+      <g text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+        <text x="252" y="65" fill="#057c6b">38.3 MB</text>
+        <rect x="264" y="57" width="31.00" height="6" rx="3" fill="#057c6b"/>
+        <text x="341" y="65">120×</text>
+      </g>
+    </g>
+    <path d="M0 77.5H354" stroke="#e2e8f0"/>
+    <g font-weight="500">
+      <text x="15" y="99">Apple (Dictation)</text>
+      <g text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+        <text x="252" y="99" fill="#0f172a">≈540 MB</text>
+        <rect x="264" y="91" width="8.89" height="6" rx="3" fill="#64748b"/>
+        <text x="341" y="99">34.4×</text>
+      </g>
+    </g>
+    <path d="M0 111.5H354" stroke="#e2e8f0"/>
+    <g font-weight="500">
+      <text x="15" y="133">Whisper Small</text>
+      <g text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+        <text x="252" y="133" fill="#0f172a">488 MB</text>
+        <rect x="264" y="125" width="16.92" height="6" rx="3" fill="#64748b"/>
+        <text x="341" y="133">65.5×</text>
+      </g>
+    </g>
+    <path d="M0 145.5H354" stroke="#e2e8f0"/>
+    <g font-weight="500">
+      <text x="15" y="167">Whisper Large v3</text>
+      <g text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+        <text x="252" y="167" fill="#0f172a">3.10 GB</text>
+        <rect x="264" y="159" width="4.88" height="6" rx="3" fill="#64748b"/>
+        <text x="341" y="167">18.9×</text>
+      </g>
+    </g>
+    <path d="M0 179.5H354" stroke="#e2e8f0"/>
+    <g font-weight="500">
+      <text x="15" y="201">Parakeet TDT 0.6B v3</text>
+      <g text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+        <text x="252" y="201" fill="#0f172a">≈1.2 GB</text>
+        <rect x="264" y="193" width="17.33" height="6" rx="3" fill="#64748b"/>
+        <text x="341" y="201">67.1×</text>
+      </g>
+    </g>
+    <path d="M0 213.5H354" stroke="#e2e8f0"/>
+    <g font-weight="500">
+      <text x="15" y="235">GigaAM Multi v2</text>
+      <g text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+        <text x="252" y="235" fill="#0f172a">1.57 GB</text>
+        <rect x="264" y="227" width="8.09" height="6" rx="3" fill="#64748b"/>
+        <text x="341" y="235">31.3×</text>
+      </g>
     </g>
   </g>
-  <g transform="translate(250 0)">
-    <g fill="#000" fill-opacity=".09">
-      <rect y="29" width="288" height="11" rx="5.5"/>
-      <rect y="72" width="288" height="11" rx="5.5"/>
-      <rect y="115" width="288" height="11" rx="5.5"/>
-      <rect y="158" width="288" height="11" rx="5.5"/>
-      <rect y="201" width="288" height="11" rx="5.5"/>
-    </g>
-    <g fill="#757575">
-      <rect y="28" width="3.56" height="13" rx="1.78" fill="#000"/>
-      <rect y="72" width="45.34" height="11" rx="5.5"/>
-      <rect y="115" width="145.86" height="11" rx="5.5"/>
-      <rect y="158" width="150.50" height="11" rx="5.5"/>
-      <rect y="201" width="288" height="11" rx="5.5"/>
-    </g>
-  </g>
+  <rect x=".5" y=".5" width="353" height="247" rx="13.5" fill="none" stroke="#cbd5e1"/>
 </svg>
