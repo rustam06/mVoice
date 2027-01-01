@@ -29,11 +29,14 @@
 
 ## Why TinyASR
 
-mVoice uses [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR), Telegram’s speech recognition system. It transcribes your speech privately on your Mac, even when you’re offline. You don’t need an account or the Telegram app.
+<p align="center">
+  mVoice uses <a href="https://huggingface.co/TelegramMessenger/TinyASR">TinyASR</a>, Telegram’s speech recognition system. For Russian speech, we think it currently offers the best balance of accuracy, model size and resource use.<br>
+  It transcribes your speech privately on your Mac, even when you’re offline.
+</p>
 
-We chose TinyASR for its speed, small size and accuracy in Russian. **English, Russian and Ukrainian fit in a single 38.3 MB file**. Whisper Small takes up about 13 times as much space and Whisper Large v3 about 81 times as much.
+TinyASR includes a speech recognition library and a set of compact models. mVoice starts recognizing speech while you’re still talking. It adds punctuation automatically. When you transcribe a file, TinyLID identifies the language and TinyPAR breaks long transcripts into paragraphs.
 
-In the [TinyASR team’s tests](https://dkaraush.github.io/tinyasr/benchmark.html) on an M5 Pro, TinyASR processed **two minutes of audio per second**. On Russian FLEURS recordings, it made about 5 errors per 100 words. Whisper Large v3 and GigaAM each made about 3, and Apple Dictation made about 11.
+We chose TinyASR for its speed, small size and accuracy in Russian. In the [authors’ Mac M5 Pro benchmark](https://dkaraush.github.io/tinyasr/benchmark.html), it processed about two minutes of audio per second. With 4-bit model weights, **one 38.3 MB file covers English, Russian and Ukrainian.**
 
 <p align="center">
   <picture>
