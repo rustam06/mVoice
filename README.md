@@ -24,11 +24,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rustam06/mVoice/releases/download/v0.6.2/mVoice-0.6.2-macOS-universal.dmg"><picture>
+  <a href="https://github.com/rustam06/mVoice/releases/download/v0.6.3/mVoice-0.6.3-macOS-universal.dmg"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/download-dark.svg">
     <img src="docs/assets/download.svg" width="218" alt="Скачать mVoice для Mac в формате DMG">
   </picture></a><br>
-  <a href="https://github.com/rustam06/mVoice/releases/tag/v0.6.2">Версия 0.6.2</a> · DMG, 45,0 МБ<br>
+  <a href="https://github.com/rustam06/mVoice/releases/tag/v0.6.3">Версия 0.6.3</a> · DMG, 45,0 МБ<br>
   macOS 13 и новее · Apple Silicon и Intel
 </p>
 
@@ -152,11 +152,11 @@ Google ML Kit Basic работает на устройстве, Google Chirp 3 �
 
 ## Установка
 
-1. [Скачайте DMG](https://github.com/rustam06/mVoice/releases/download/v0.6.2/mVoice-0.6.2-macOS-universal.dmg), откройте его и перетащите mVoice на папку «Программы».
+1. [Скачайте DMG](https://github.com/rustam06/mVoice/releases/download/v0.6.3/mVoice-0.6.3-macOS-universal.dmg), откройте его и перетащите mVoice на папку «Программы».
 2. Запустите mVoice из «Программ». Значок с шестью полосками появится в строке меню рядом с часами. Образ диска можно извлечь.
 3. Разрешите mVoice использовать микрофон и вставлять текст. Если macOS предложит выбрать приложения, отметьте нужные редакторы. Если запроса нет, нажмите на значок mVoice и следуйте подсказке.
 
-[ZIP, 43,2 МБ](https://github.com/rustam06/mVoice/releases/download/v0.6.2/mVoice-0.6.2-macOS-universal.zip) · [контрольные суммы SHA-256](https://github.com/rustam06/mVoice/releases/download/v0.6.2/SHA256SUMS)
+[ZIP, 43,2 МБ](https://github.com/rustam06/mVoice/releases/download/v0.6.3/mVoice-0.6.3-macOS-universal.zip) · [контрольные суммы SHA-256](https://github.com/rustam06/mVoice/releases/download/v0.6.3/SHA256SUMS)
 
 > [!IMPORTANT]
 > **Если macOS не может проверить разработчика.** У mVoice локальная подпись без нотарификации Apple. Если вы доверяете источнику и уверены в подлинности файла, после первой попытки запуска откройте **Системные настройки → Конфиденциальность и безопасность**. Найдите сообщение о mVoice и нажмите **«Всё равно открыть»** (Open Anyway). Это исключение только для mVoice. [Инструкция Apple](https://support.apple.com/ru-ru/102445)
@@ -320,7 +320,9 @@ mVoice определяет **один язык для всей записи** �
 - Редактор не позволяет надёжно определить, где стоит курсор.
 - В **Obsidian** открыт режим чтения. Откройте заметку для редактирования и поставьте курсор в текст. Подойдут и визуальный режим, и исходный текст Markdown.
 
-Если курсор уже мигает, а macOS ещё не сообщила, какое поле активно, mVoice 0.6.2 проверяет поле ещё несколько раз. Микрофон запускается параллельно. Если появилось сообщение «macOS не видит курсор», щёлкните в нужном поле и начните диктовку заново.
+В плавающем окне щёлкните в поле перед началом диктовки и оставьте окно открытым до вставки. Если macOS не подтверждает, куда направлен ввод, mVoice отменяет вставку. Проверьте, что у mVoice есть доступ к приложению, которому принадлежит панель. Некоторые редакторы не поддерживают безопасную вставку в таких окнах.
+
+Если macOS не видит курсор, щёлкните в поле и начните диктовку заново.
 
 Если вы видите «Поле не подтвердило вставку», сначала проверьте текст. mVoice не повторяет вставку автоматически, чтобы фраза не появилась дважды.
 

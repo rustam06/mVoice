@@ -24,11 +24,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rustam06/mVoice/releases/download/v0.6.2/mVoice-0.6.2-macOS-universal.dmg"><picture>
+  <a href="https://github.com/rustam06/mVoice/releases/download/v0.6.3/mVoice-0.6.3-macOS-universal.dmg"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/download-en-dark.svg">
     <img src="assets/download-en.svg" width="218" alt="Download mVoice for Mac as a DMG">
   </picture></a><br>
-  <a href="https://github.com/rustam06/mVoice/releases/tag/v0.6.2">Version 0.6.2</a> · 45.0 MB DMG<br>
+  <a href="https://github.com/rustam06/mVoice/releases/tag/v0.6.3">Version 0.6.3</a> · 45.0 MB DMG<br>
   macOS 13 or later · Apple Silicon and Intel
 </p>
 
@@ -152,11 +152,11 @@ In the [authors’ Mac M5 Pro test](https://dkaraush.github.io/tinyasr/benchmark
 
 ## Installation
 
-1. [Download the DMG](https://github.com/rustam06/mVoice/releases/download/v0.6.2/mVoice-0.6.2-macOS-universal.dmg), open it and drag mVoice onto the Applications folder.
+1. [Download the DMG](https://github.com/rustam06/mVoice/releases/download/v0.6.3/mVoice-0.6.3-macOS-universal.dmg), open it and drag mVoice onto the Applications folder.
 2. Open mVoice from Applications. Look for the six vertical bars near the clock in your menu bar. You can now eject the disk image.
 3. Allow microphone access and text entry. If macOS asks you to choose apps, select the editors you use. If no prompt appears, click the mVoice icon for guidance.
 
-[ZIP, 43.2 MB](https://github.com/rustam06/mVoice/releases/download/v0.6.2/mVoice-0.6.2-macOS-universal.zip) · [SHA-256 checksums](https://github.com/rustam06/mVoice/releases/download/v0.6.2/SHA256SUMS)
+[ZIP, 43.2 MB](https://github.com/rustam06/mVoice/releases/download/v0.6.3/mVoice-0.6.3-macOS-universal.zip) · [SHA-256 checksums](https://github.com/rustam06/mVoice/releases/download/v0.6.3/SHA256SUMS)
 
 > [!IMPORTANT]
 > **If macOS can’t verify the developer.** This build has an ad hoc signature and hasn’t been notarized by Apple. If you trust the source and are sure the file is genuine, try opening it once, then go to **System Settings → Privacy & Security**. Find mVoice and click **Open Anyway**. This exception applies only to mVoice. [Apple’s instructions](https://support.apple.com/en-us/102445)
@@ -322,7 +322,9 @@ Click the mVoice icon in the menu bar. The message at the top can help explain w
 - Some editors can’t reliably report the cursor position.
 - In **Obsidian**, switch from Reading view to Live Preview or Source mode and click inside the note.
 
-Sometimes the cursor is already blinking before macOS reports which field has focus. In 0.6.2, mVoice briefly checks again while the microphone starts. If mVoice still can’t find the cursor, click the field and start dictating again.
+In a floating panel, click the text field before dictating and keep the panel open until the text appears. If macOS cannot confirm the destination, mVoice cancels insertion. Check that mVoice has permission to control the app that owns the panel. Some editors do not support safe insertion in floating panels.
+
+If macOS cannot find the cursor, click the field and start dictating again.
 
 If the editor didn’t confirm insertion, check the text first. To avoid duplicates, mVoice doesn’t automatically try again.
 
