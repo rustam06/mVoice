@@ -15,40 +15,50 @@
 </p>
 
 <p align="center">
-  mVoice turns your voice into finished text in any window, from a messaging app to your email client. Hold down the shortcut key, speak, then let go. Your words appear right away, neatly typed and punctuated.
+  Hold the right ⌘ key, speak, then release it to insert text at your cursor.<br>
+  To transcribe a recording, drag an audio or video file onto the mVoice menu bar icon.
 </p>
 
 <p align="center">
-  mVoice uses <a href="https://huggingface.co/TelegramMessenger/TinyASR">TinyASR</a>, Telegram’s speech recognition system. For Russian speech, we think it currently offers the best balance of accuracy, model size and resource use.<br>
-  It transcribes your speech privately on your Mac, even when you’re offline.
+  <a href="https://huggingface.co/TelegramMessenger/TinyASR">TinyASR</a> runs on your Mac. English, Russian and Ukrainian work offline out of the box.
 </p>
 
 <p align="center">
-  <a href="https://github.com/rustam06/mVoice/releases/download/v0.6.3/mVoice-0.6.3-macOS-universal.dmg"><picture>
+  <a href="https://github.com/rustam06/mVoice/releases/download/v0.6.4/mVoice-0.6.4-macOS-universal.dmg"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/download-en-dark.svg">
     <img src="assets/download-en.svg" width="218" alt="Download mVoice for Mac as a DMG">
   </picture></a><br>
-  <a href="https://github.com/rustam06/mVoice/releases/tag/v0.6.3">Version 0.6.3</a> · 45.0 MB DMG<br>
+  <a href="https://github.com/rustam06/mVoice/releases/tag/v0.6.4">Version 0.6.4</a> · 45.1 MB DMG<br>
   macOS 13 or later · Apple Silicon and Intel
 </p>
 
 <p align="center">
-  <a href="#why-tinyasr">Model and tests</a> ·
   <a href="#installation">Install</a> ·
   <a href="#dictation">Dictation</a> ·
   <a href="#transcribe-a-file">Files</a> ·
   <a href="#translating-a-transcript">Translation</a> ·
   <a href="#languages">Languages</a> ·
   <a href="#dictionary">Dictionary</a> ·
+  <a href="#why-tinyasr">Model and tests</a> ·
   <a href="#privacy">Privacy</a> ·
   <a href="#questions-and-answers">Help</a>
 </p>
 
-**Writing a message?** Click in the chat, hold the right <kbd>⌘</kbd> key, wait for **Говорите** (Speak) and say your message. Release the key and mVoice inserts the text at your cursor. You decide when to send it.
+## What’s new in 0.6.4
 
-**Already have a recording?** Drag a voice memo or meeting video onto the mVoice icon near the clock. You’ll get a transcript with paragraph breaks. Click a word to hear that part of the recording. On macOS 15 or later, you can [translate the transcript between English and Russian](#translating-a-transcript).
+- **Short replies and long pauses.** Short words before or after a long pause are less likely to go missing. You decide when to stop recording.
+- **Text goes to the original field.** mVoice starts checking the field as soon as you press the key. If mVoice detects a window change or can’t confirm the cursor position, it cancels insertion.
+- **Recordings with multiple speakers.** mVoice combines speech recorded on separate channels or audio tracks. If a WAV header indicates the file was cut short, you’ll see a warning above the transcript.
 
-English, Russian and Ukrainian are built in. [Download other languages](#languages) as you need them. mVoice is an independent app. You can use it without an account or the Telegram app. The menus are in Russian.
+[Full release notes and upgrade instructions (Russian)](https://github.com/rustam06/mVoice/releases/tag/v0.6.4) · [Test results (Russian)](MEASUREMENTS.md)
+
+## Getting started
+
+**Write a message.** Click in the text field and hold the right <kbd>⌘</kbd> key. Wait for **Говорите** (Speak), dictate your message and release the key. You can review and edit the text before sending it. mVoice never sends the message for you.
+
+**Review a recording.** Drag a voice memo or meeting video onto the mVoice icon near the clock. Click any word in the transcript to hear that part of the recording. On macOS 15 or later, you can [translate transcripts between English and Russian](#translating-a-transcript).
+
+mVoice is an independent app. You can use it without an account or the Telegram app. The menus are in Russian. [Download additional languages](#languages) as you need them.
 
 ## Why TinyASR
 
@@ -152,18 +162,18 @@ In the [authors’ Mac M5 Pro test](https://dkaraush.github.io/tinyasr/benchmark
 
 ## Installation
 
-1. [Download the DMG](https://github.com/rustam06/mVoice/releases/download/v0.6.3/mVoice-0.6.3-macOS-universal.dmg), open it and drag mVoice onto the Applications folder.
+1. [Download the DMG](https://github.com/rustam06/mVoice/releases/download/v0.6.4/mVoice-0.6.4-macOS-universal.dmg), open it and drag mVoice onto the Applications folder.
 2. Open mVoice from Applications. Look for the six vertical bars near the clock in your menu bar. You can now eject the disk image.
 3. Allow microphone access and text entry. If macOS asks you to choose apps, select the editors you use. If no prompt appears, click the mVoice icon for guidance.
 
-[ZIP, 43.2 MB](https://github.com/rustam06/mVoice/releases/download/v0.6.3/mVoice-0.6.3-macOS-universal.zip) · [SHA-256 checksums](https://github.com/rustam06/mVoice/releases/download/v0.6.3/SHA256SUMS)
+[ZIP, 43.2 MB](https://github.com/rustam06/mVoice/releases/download/v0.6.4/mVoice-0.6.4-macOS-universal.zip) · [SHA-256 checksums](https://github.com/rustam06/mVoice/releases/download/v0.6.4/SHA256SUMS)
 
 > [!IMPORTANT]
 > **If macOS can’t verify the developer.** This build has an ad hoc signature and hasn’t been notarized by Apple. If you trust the source and are sure the file is genuine, try opening it once, then go to **System Settings → Privacy & Security**. Find mVoice and click **Open Anyway**. This exception applies only to mVoice. [Apple’s instructions](https://support.apple.com/en-us/102445)
 >
 > If macOS reports damage or malware, do not open the file.
 
-**Upgrading mVoice?** Choose **Выйти** (Quit) in the old app and replace it in Applications. Versions before 0.4.2 use the old update feed, so download the installer manually. Your dictionary and recording mode will carry over. macOS may ask for permissions again.
+**Upgrading mVoice?** Save any transcripts you want to keep. Choose **Выйти** (Quit) in the old app and replace it in Applications. Versions before 0.4.2 use the old update feed, so download the installer manually. Your dictionary and recording mode will carry over. macOS may ask for permissions again.
 
 To check for new versions, choose **Проверить обновления…** (Check for updates) in the menu. You decide when to install an update.
 
@@ -173,7 +183,9 @@ To check for new versions, choose **Проверить обновления…**
 2. Hold the dictation key. By default, it’s the <kbd>⌘</kbd> key **to the right of the space bar**. Wait for **Говорите** (Speak).
 3. Speak at your own pace. Pause as long as you need. Release the key to insert the whole phrase once.
 
-Press <kbd>Esc</kbd> during recording to cancel. Switching fields cancels insertion.
+To replace a selection, highlight the text before pressing the dictation key. Keep the cursor and selection in place until the result appears.
+
+Press <kbd>Esc</kbd> during recording to cancel. If mVoice detects a change of field, it cancels insertion. In both modes, <kbd>⌘</kbd> + <kbd>C</kbd> copies the selection as usual and cancels dictation.
 
 <p align="center">
   <picture>
@@ -196,6 +208,10 @@ Drag one recording onto the **six vertical bars** in the menu bar. Release it wh
 </p>
 
 Use **M4A, MP3 or WAV** audio, or **MP4, MOV or M4V** video with an audio track macOS can decode. mVoice transcribes spoken words. It doesn’t analyze video frames or transcribe music into notation.
+
+**Separate voices.** mVoice uses both stereo channels, even when one is silent. For videos and multitrack M4A files, it combines enabled tracks and selects one track from each group of alternate soundtracks. For example, **Дорожек 2 из 3** means that transcription and playback use two of the three tracks. The selection depends on how the recording app labeled them.
+
+**Incomplete WAV files.** If the file is shorter than its header indicates, mVoice displays a warning above the transcript. Save the text you have. You’ll need the complete recording to transcribe the rest.
 
 mVoice picks **one language for the entire file**. If you dictate in English and receive a recording in Russian, your microphone language stays the same. A recording that mixes languages may contain errors. To try again, choose **Язык записи** (Recording language).
 
@@ -273,6 +289,8 @@ Open **Словарь…** (Dictionary) from the mVoice menu. Five examples are 
 2. In **Что слышит приложение** (What the app hears), enter `read me file`. Separate alternate spellings with commas.
 3. In **Как писать** (What to write), enter `README file` and click **Сохранить** (Save).
 
+The replacement can also be a compound emoji. For example, map `developer emoji` to 👩‍💻. Use the spelling mVoice produces when you dictate the phrase.
+
 The same steps work for names. Here, two Russian spellings become Obsidian.
 
 <p align="center">
@@ -317,9 +335,11 @@ This permission allows more than text entry. If macOS offers a choice, grant acc
 
 Click the mVoice icon in the menu bar. The message at the top can help explain what happened.
 
-- Switching windows or fields during dictation cancels insertion.
+- You changed windows, fields or the selection. If mVoice detects a switch, it cancels insertion even if you return to the original field.
+- You pressed <kbd>⌘</kbd> + <kbd>C</kbd> while recording. Start dictating again after copying.
 - Dictation is disabled in password fields.
 - Some editors can’t reliably report the cursor position.
+- The text may be too long for a single insertion in this field. Try dictating it in shorter parts.
 - In **Obsidian**, switch from Reading view to Live Preview or Source mode and click inside the note.
 
 In a floating panel, click the text field before dictating and keep the panel open until the text appears. If macOS cannot confirm the destination, mVoice cancels insertion. Check that mVoice has permission to control the app that owns the panel. Some editors do not support safe insertion in floating panels.
@@ -361,7 +381,7 @@ Earlier macOS versions may list this under **Accessibility**. See Apple’s guid
 - It uses a Zipformer model with 4-bit weights (INT4), the [TinyASR engine](https://github.com/dkaraush/tinyasr) and Silero VAD for voice activity detection.
 - The DMG and ZIP contain the same app for Apple Silicon and Intel, including the base model, voice detector, TinyLID for file language detection and TinyPAR for paragraph breaks.
 - The app has an ad hoc signature without a Developer ID.
-- We tested microphone dictation on an Apple M4 running macOS 27.3.1 with a test build that included the same fix. In build 11 we tested recognition with synthesized speech and insertion in a dedicated test window. Intel tests ran through Rosetta. We haven’t tested this build on a physical Intel Mac or older versions of macOS.
+- For version 0.6.4 (build 22), we tested recognition with synthesized speech and insertion in a dedicated test window on an Apple M4 running macOS 27.3.1. Intel tests ran through Rosetta. We haven’t tested this build on a physical Intel Mac or older versions of macOS.
 - Windows and Linux builds are not available yet.
 
 On the [releases page](https://github.com/rustam06/mVoice/releases), choose the **DMG** or **ZIP** named after the app. GitHub’s **Source code** archives contain only documentation, images and licenses. The source lives in a separate private repository.
