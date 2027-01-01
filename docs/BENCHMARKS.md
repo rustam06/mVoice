@@ -2,9 +2,9 @@
 
 # TinyASR · результаты тестов / benchmark data
 
-В [карточке модели Telegram](https://huggingface.co/TelegramMessenger/TinyASR#models--benchmarks) сравниваются четыре системы на FLEURS и Common Voice 17. По ссылке авторов открывается более широкий тест, включая Whisper и Google Chirp 3. Здесь собраны числовые данные обеих таблиц для версии движка, используемой в mVoice 0.5.0. Это результаты авторов TinyASR. [Замеры mVoice](MEASUREMENTS.md) приведены отдельно.
+Данные авторов TinyASR из [карточки модели Telegram](https://huggingface.co/TelegramMessenger/TinyASR#models--benchmarks) и [таблицы тестов](https://github.com/dkaraush/tinyasr/blob/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/benchmark.html) для версии движка в mVoice 0.6.4. Для снимков в README выбраны шесть моделей, строки FLEURS и результаты на M5 Pro. Строки и столбцы поменяли местами для удобства чтения. [Замеры самого приложения](MEASUREMENTS.md) приведены отдельно.
 
-The [Telegram model card](https://huggingface.co/TelegramMessenger/TinyASR#models--benchmarks) compares four systems on FLEURS and Common Voice 17. The extended benchmark adds Whisper, Google Chirp 3 and other systems. The files below contain both sets of results from the TinyASR authors, pinned to the engine revision used by mVoice 0.5.0.
+The results come from [Telegram’s model card](https://huggingface.co/TelegramMessenger/TinyASR#models--benchmarks) and the [TinyASR benchmark](https://github.com/dkaraush/tinyasr/blob/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/benchmark.html) for the engine revision used in mVoice 0.6.4. The README screenshots show six models from the FLEURS and M5 Pro results, with rows and columns swapped for readability. [App measurements](MEASUREMENTS.md) are separate.
 
 | Данные / Data | Содержание / Contents |
 |:--|:--|
