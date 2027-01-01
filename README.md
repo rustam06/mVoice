@@ -5,7 +5,7 @@
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/voice-dark.svg">
-    <img src="docs/assets/voice.svg" width="264" alt="">
+    <img src="docs/assets/voice.svg" width="408" alt="">
   </picture><br>
   mVoice
 </h1>
