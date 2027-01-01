@@ -36,15 +36,6 @@
 
 Мы выбрали TinyASR за сочетание скорости, размера и точности распознавания русской речи. В [тесте авторов на Mac с M5 Pro](https://dkaraush.github.io/tinyasr/benchmark.html) модель обрабатывала около двух минут аудио за секунду. Благодаря 4-битному сжатию **русский, английский и украинский помещаются в один файл на 38,3 МБ**.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/model-sizes-dark.svg">
-    <img src="docs/assets/model-sizes.svg" width="680" alt="Размеры файлов моделей. TinyASR — 38,3 МБ, Whisper Small — 488 МБ, GigaAM Multi v2 — 1,57 ГБ, Whisper Large v3 Turbo — 1,62 ГБ, Whisper Large v3 — 3,10 ГБ.">
-  </picture>
-</p>
-
-### Сколько ошибок делают разные модели
-
 На русских записях FLEURS у TinyASR около **5 ошибок на 100 слов**. У GigaAM от Сбера и Whisper Large v3 — примерно по 3, у Google Chirp 3 — 2, у Whisper Small — 10.
 
 Ниже — [тест авторов TinyASR](https://dkaraush.github.io/tinyasr/benchmark.html). Для каждого языка взяли 400 коротких записей. В таблице показан **WER, %**. Считаются замены, пропуски и лишние слова. Чем меньше число, тем лучше. Прочерк означает, что результата нет.
@@ -66,7 +57,7 @@
 | Whisper Large v3 | 3,10 ГБ | 3,37 | 4,09 | 5,85 |
 | Parakeet TDT 0.6B v3 | ≈1,2 ГБ | 4,81 | 4,85 | 6,60 |
 
-**А если выбрать GigaAM от Сбера?** У [GigaAM Multilingual v2](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2) меньше ошибок во всех пяти русских и шести английских тестах, где сравнили обе модели. На русском в FLEURS она опережает даже Whisper Large v3. При этом [файл весов GigaAM](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/tree/main) занимает **1,57 ГБ** — примерно в **41 раз** больше трёхъязычного файла mVoice. Украинского в списке 21 поддерживаемого языка нет.
+**А если выбрать GigaAM от Сбера?** У [GigaAM Multilingual v2](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2) меньше ошибок во всех пяти русских и шести английских тестах, где сравнили обе модели. На русском в FLEURS она опережает даже Whisper Large v3. Но сама модель от сбера [файл весов GigaAM](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/tree/main) занимает **1,57 ГБ** — примерно в **41 раз** больше трёхъязычного файла mVoice. Украинского в списке 21 поддерживаемого языка нет.
 
 Для повседневной диктовки важна и скорость. В тесте на M5 Pro за одну секунду TinyASR обработала **120 секунд записи**, GigaAM — **31,3 секунды**. С TinyASR все три языка доступны сразу, а приложение остаётся компактным.
 
