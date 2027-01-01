@@ -46,7 +46,7 @@ In the [TinyASR team’s tests](https://dkaraush.github.io/tinyasr/benchmark.htm
   </picture>
 </p>
 
-<sub>WER counts errors per 100 words. 120× means two minutes of audio per second. Size refers to the model file. The ≈ symbol marks estimated downloads. <a href="BENCHMARKS.md">Full results</a></sub>
+<sub>WER counts errors per 100 words. 120× means two minutes of audio per second. ≈ marks estimated download sizes. <a href="BENCHMARKS.md">Full&nbsp;results</a></sub>
 
 ## Dictation
 
